@@ -1,0 +1,133 @@
+
+{
+  "version": 5,
+  "rules": [
+    {
+      // ========== 域名匹配 ==========
+
+      // 精确域名匹配
+      // 示例：["api.themoviedb.org"]
+      "domain": [],
+
+      // 域名后缀匹配，包含主域名和子域名
+      "domain_suffix": [
+        "themoviedb.org",
+        "thesportsdb.com",
+        "thetvdb.com",
+        "imdb.com",
+        "omdbapi.com",
+        "trakt.tv",
+        "fernsehserien.de",
+        "imdbapi.dev",
+        "tvmaze.com",
+        "anidb.net"
+      ],
+
+      // 域名关键词匹配
+      // 示例：["google", "youtube"]
+      "domain_keyword": [],
+
+      // 域名正则表达式匹配
+      // 示例：["(^|\\.)google\\.com$"]
+      "domain_regex": [],
+
+      // ========== IP 地址匹配 ==========
+
+      // 目标 IPv4 / IPv6 地址或网段
+      // 示例：["8.8.8.8/32", "2001:4860::/32"]
+      "ip_cidr": [],
+
+      // 来源 IP 地址或网段
+      // 示例：["192.168.10.100/32", "192.168.10.0/24"]
+      "source_ip_cidr": [],
+
+      // ========== 端口匹配 ==========
+
+      // 目标端口
+      // 示例：[80, 443, 8080]
+      "port": [],
+
+      // 目标端口范围
+      // 示例：["1000:2000", ":1024", "8000:"]
+      "port_range": [],
+
+      // 来源端口
+      // 示例：[12345, 54321]
+      "source_port": [],
+
+      // 来源端口范围
+      // 示例：["10000:20000"]
+      "source_port_range": [],
+
+      // ========== 网络协议匹配 ==========
+
+      // 传输层网络协议
+      // 示例：["tcp", "udp"]
+      "network": [],
+
+      // DNS 查询类型
+      // 示例：["A", "AAAA", "HTTPS"]
+      "query_type": [],
+
+      // ========== 进程匹配 ==========
+
+      // 进程名称
+      // 示例：["chrome.exe", "embyserver", "curl"]
+      "process_name": [],
+
+      // 进程完整路径
+      // 示例：["/usr/bin/curl", "C:\\Program Files\\App\\app.exe"]
+      "process_path": [],
+
+      // 进程路径正则匹配
+      // 示例：["^/usr/bin/.*"]
+      "process_path_regex": [],
+
+      // ========== Android 应用匹配 ==========
+
+      // Android 应用包名
+      // 示例：["com.android.chrome", "com.google.android.youtube"]
+      "package_name": [],
+
+      // Android 应用包名正则匹配
+      // 示例：["^com\\.google\\..*"]
+      "package_name_regex": [],
+
+      // ========== 网络接口匹配 ==========
+
+      // 网络连接类型
+      // 示例：["wifi", "cellular", "ethernet", "other"]
+      "network_type": [],
+
+      // 网络是否按流量计费
+      "network_is_expensive": false,
+
+      // 网络是否处于低数据模式
+      "network_is_constrained": false,
+
+      // 指定网络接口地址
+      // 示例：{"wifi": ["192.168.10.0/24"]}
+      "network_interface_address": {},
+
+      // 默认网络接口地址
+      // 示例：["192.168.10.0/24"]
+      "default_interface_address": [],
+
+      // ========== WiFi 匹配 ==========
+
+      // WiFi 无线网络名称
+      // 示例：["Home-WiFi", "Office-WiFi"]
+      "wifi_ssid": [],
+
+      // WiFi 接入点 MAC 地址
+      // 示例：["00:11:22:33:44:55"]
+      "wifi_bssid": [],
+
+      // ========== 反向匹配 ==========
+
+      // false：正常匹配
+      // true：反向匹配
+      "invert": false
+    }
+  ]
+}
