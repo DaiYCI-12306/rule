@@ -10,22 +10,19 @@
       "domain": [],
 
       // 域名后缀匹配，包含主域名和子域名
-      "domain_suffix": [
-        "themoviedb.org",
-        "thesportsdb.com",
-        "thetvdb.com",
-        "imdb.com",
-        "omdbapi.com",
-        "trakt.tv",
-        "fernsehserien.de",
-        "imdbapi.dev",
-        "tvmaze.com",
-        "anidb.net"
-        "imbd.com"
-        "fanart.tv"
-        "imbd.com"
-      ],
-
+    "domain_suffix": [
+      "themoviedb.org",
+      "thesportsdb.com",
+      "thetvdb.com",
+      "imdb.com",
+      "omdbapi.com",
+      "trakt.tv",
+      "fernsehserien.de",
+      "imdbapi.dev",
+      "tvmaze.com",
+      "anidb.net",
+      "fanart.tv"
+    ],
       // 域名关键词匹配
       // 示例：["google", "youtube"]
       "domain_keyword": [],
