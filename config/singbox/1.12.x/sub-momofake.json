@@ -49,6 +49,16 @@
     "rules": [
       {"action": "sniff", "sniffer": ["http", "tls", "quic", "dns"]},
       {"inbound": "dns-in", "action": "hijack-dns"},
+      {"domain_suffix": "themoviedb.org", "outbound": "🚀 默认代理"},
+      {"domain_suffix": "thesportsdb.com", "outbound": "🚀 默认代理"},
+      {"domain_suffix": "thetvdb.com", "outbound": "🚀 默认代理"},
+      {"domain_suffix": "imdb.com", "outbound": "🚀 默认代理"},
+      {"domain_suffix": "omdbapi.com", "outbound": "🚀 默认代理"},
+      {"domain_suffix": "trakt.tv", "outbound": "🚀 默认代理"},
+      {"domain_suffix": "fernsehserien.de", "outbound": "🚀 默认代理"},
+      {"domain_suffix": "imdbapi.dev", "outbound": "🚀 默认代理"},
+      {"domain_suffix": "tvmaze.com", "outbound": "🚀 默认代理"},
+      {"domain_suffix": "anidb.net", "outbound": "🚀 默认代理"}
       {"domain_suffix": "icve.ltd", "outbound": "🎯 全球直连"},
       {"source_ip_cidr": "192.168.10.223/32", "outbound": "🎯 全球直连"},
       {"ip_is_private": true, "outbound": "🎯 全球直连"},
