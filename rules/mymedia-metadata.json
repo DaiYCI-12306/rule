@@ -21,7 +21,9 @@
       "imdbapi.dev",
       "tvmaze.com",
       "anidb.net",
-      "fanart.tv"
+      "fanart.tv",
+      "z-library.sk",
+      "annas-archive.org",
     ],
       // 域名关键词匹配
       // 示例：["google", "youtube"]
