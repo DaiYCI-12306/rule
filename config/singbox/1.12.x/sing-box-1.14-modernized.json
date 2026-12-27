@@ -1,0 +1,680 @@
+{
+  "dns": {
+    "servers": [
+      {
+        "tag": "local",
+        "type": "udp",
+        "server": "223.5.5.5"
+      },
+      {
+        "tag": "public",
+        "type": "https",
+        "server": "dns.alidns.com",
+        "domain_resolver": "local"
+      },
+      {
+        "tag": "foreign",
+        "type": "https",
+        "server": "8.8.8.8",
+        "detour": "🚀 默认代理"
+      },
+      {
+        "tag": "fakeip",
+        "type": "fakeip",
+        "inet4_range": "198.19.0.0/16",
+        "inet6_range": "fc00::/18"
+      }
+    ],
+    "rules": [
+      {
+        "domain_suffix": [
+          "m-team.cc"
+        ],
+        "action": "route",
+        "server": "local"
+      },
+      {
+        "source_ip_cidr": [
+          "192.168.10.223/32"
+        ],
+        "action": "route",
+        "server": "local"
+      },
+      {
+        "rule_set": [
+          "geosite-fakeipfilter"
+        ],
+        "action": "route",
+        "server": "local"
+      },
+      {
+        "query_type": [
+          "HTTPS"
+        ],
+        "action": "reject"
+      },
+      {
+        "clash_mode": "direct",
+        "action": "route",
+        "server": "local"
+      },
+      {
+        "clash_mode": "global",
+        "action": "route",
+        "server": "fakeip"
+      },
+      {
+        "rule_set": [
+          "geosite-cn"
+        ],
+        "action": "route",
+        "server": "local"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "action": "route",
+        "server": "fakeip",
+        "rewrite_ttl": 60
+      }
+    ],
+    "final": "foreign",
+    "client_subnet": "223.5.5.0/24",
+    "strategy": "prefer_ipv4",
+    "independent_cache": true,
+    "reverse_mapping": true
+  },
+  "outbounds": [
+    {
+      "tag": "🚀 默认代理",
+      "type": "selector",
+      "outbounds": [
+        "🇭🇰 香港手动",
+        "🇯🇵 日本手动",
+        "🇸🇬 狮城手动",
+        "🇺🇲 美国手动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
+      ]
+    },
+    {
+      "tag": "🧠 AI",
+      "type": "selector",
+      "outbounds": [
+        "🇯🇵 日本手动",
+        "🇸🇬 狮城手动",
+        "🇺🇲 美国手动"
+      ]
+    },
+    {
+      "tag": "📹 YouTube",
+      "type": "selector",
+      "outbounds": [
+        "🇭🇰 香港手动",
+        "🇯🇵 日本手动",
+        "🇸🇬 狮城手动",
+        "🇺🇲 美国手动",
+        "🐸 手动选择"
+      ]
+    },
+    {
+      "tag": "🍀 Google",
+      "type": "selector",
+      "outbounds": [
+        "🇭🇰 香港手动",
+        "🇯🇵 日本手动",
+        "🇸🇬 狮城手动",
+        "🇺🇲 美国手动",
+        "🐸 手动选择"
+      ]
+    },
+    {
+      "tag": "👨‍💻 Github",
+      "type": "selector",
+      "outbounds": [
+        "🇯🇵 日本手动",
+        "🇭🇰 香港手动",
+        "🇸🇬 狮城手动",
+        "🇺🇲 美国手动",
+        "🐸 手动选择"
+      ]
+    },
+    {
+      "tag": "📲 Telegram",
+      "type": "selector",
+      "outbounds": [
+        "🇸🇬 狮城手动",
+        "🇭🇰 香港手动",
+        "🇯🇵 日本手动",
+        "🇺🇲 美国手动",
+        "🐸 手动选择"
+      ]
+    },
+    {
+      "tag": "🎵 TikTok",
+      "type": "selector",
+      "outbounds": [
+        "🇯🇵 日本手动",
+        "🇸🇬 狮城手动",
+        "🇺🇲 美国手动",
+        "🐸 手动选择"
+      ]
+    },
+    {
+      "tag": "🎥 Netflix",
+      "type": "selector",
+      "outbounds": [
+        "🇭🇰 香港手动",
+        "🇯🇵 日本手动",
+        "🇸🇬 狮城手动",
+        "🇺🇲 美国手动",
+        "🐸 手动选择"
+      ]
+    },
+    {
+      "tag": "💶 PayPal",
+      "type": "selector",
+      "outbounds": [
+        "🇭🇰 香港手动",
+        "🇯🇵 日本手动",
+        "🇸🇬 狮城手动",
+        "🇺🇲 美国手动",
+        "🐸 手动选择"
+      ]
+    },
+    {
+      "tag": "🎮 Steam",
+      "type": "selector",
+      "outbounds": [
+        "🇭🇰 香港手动",
+        "🇯🇵 日本手动",
+        "🇸🇬 狮城手动",
+        "🇺🇲 美国手动",
+        "🐸 手动选择"
+      ]
+    },
+    {
+      "tag": "🪟 Microsoft",
+      "type": "selector",
+      "outbounds": [
+        "🇯🇵 日本手动",
+        "🇸🇬 狮城手动",
+        "🇺🇲 美国手动",
+        "🐸 手动选择"
+      ]
+    },
+    {
+      "tag": "🐬 OneDrive",
+      "type": "selector",
+      "outbounds": [
+        "🇯🇵 日本手动",
+        "🇸🇬 狮城手动",
+        "🇺🇲 美国手动",
+        "🐸 手动选择"
+      ]
+    },
+    {
+      "tag": "🍏 Apple",
+      "type": "selector",
+      "outbounds": [
+        "🎯 全球直连",
+        "🇭🇰 香港手动",
+        "🇯🇵 日本手动",
+        "🇸🇬 狮城手动",
+        "🇺🇲 美国手动"
+      ]
+    },
+    {
+      "tag": "🐠 漏网之鱼",
+      "type": "selector",
+      "outbounds": [
+        "🚀 默认代理",
+        "🎯 全球直连"
+      ]
+    },
+    {
+      "tag": "🇭🇰 香港手动",
+      "type": "selector",
+      "outbounds": []
+    },
+    {
+      "tag": "🇯🇵 日本手动",
+      "type": "selector",
+      "outbounds": []
+    },
+    {
+      "tag": "🇸🇬 狮城手动",
+      "type": "selector",
+      "outbounds": []
+    },
+    {
+      "tag": "🇺🇲 美国手动",
+      "type": "selector",
+      "outbounds": []
+    },
+    {
+      "tag": "🐸 手动选择",
+      "type": "selector",
+      "outbounds": []
+    },
+    {
+      "tag": "♻️ 自动选择",
+      "type": "urltest",
+      "outbounds": []
+    },
+    {
+      "tag": "🍃 延迟辅助",
+      "type": "urltest",
+      "outbounds": [
+        "🚀 默认代理",
+        "🎯 全球直连"
+      ]
+    },
+    {
+      "tag": "GLOBAL",
+      "type": "selector",
+      "outbounds": [
+        "🚀 默认代理",
+        "🧠 AI",
+        "📹 YouTube",
+        "🍀 Google",
+        "👨‍💻 Github",
+        "📲 Telegram",
+        "🎵 TikTok",
+        "🎥 Netflix",
+        "💶 PayPal",
+        "🎮 Steam",
+        "🪟 Microsoft",
+        "🐬 OneDrive",
+        "🍏 Apple",
+        "🐠 漏网之鱼",
+        "🇭🇰 香港手动",
+        "🇯🇵 日本手动",
+        "🇸🇬 狮城手动",
+        "🇺🇲 美国手动",
+        "🐸 手动选择",
+        "♻️ 自动选择",
+        "🍃 延迟辅助",
+        "🎯 全球直连"
+      ]
+    },
+    {
+      "tag": "🎯 全球直连",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "action": "sniff",
+        "sniffer": [
+          "http",
+          "tls",
+          "quic",
+          "dns"
+        ]
+      },
+      {
+        "inbound": "dns-in",
+        "action": "hijack-dns"
+      },
+      {
+        "source_ip_cidr": "192.168.10.223/32",
+        "outbound": "🎯 全球直连",
+        "action": "route"
+      },
+      {
+        "domain_suffix": [
+          "m-team.cc"
+        ],
+        "action": "route",
+        "outbound": "🎯 全球直连"
+      },
+      {
+        "domain_suffix": "icve.ltd",
+        "outbound": "🎯 全球直连",
+        "action": "route"
+      },
+      {
+        "ip_is_private": true,
+        "outbound": "🎯 全球直连",
+        "action": "route"
+      },
+      {
+        "clash_mode": "direct",
+        "outbound": "🎯 全球直连",
+        "action": "route"
+      },
+      {
+        "clash_mode": "global",
+        "outbound": "GLOBAL",
+        "action": "route"
+      },
+      {
+        "rule_set": "mymedia-metadata",
+        "outbound": "🚀 默认代理",
+        "action": "route"
+      },
+      {
+        "domain_suffix": "qichiyu.com",
+        "outbound": "🚀 默认代理",
+        "action": "route"
+      },
+      {
+        "rule_set": "geosite-ai",
+        "outbound": "🧠 AI",
+        "action": "route"
+      },
+      {
+        "rule_set": "geosite-youtube",
+        "outbound": "📹 YouTube",
+        "action": "route"
+      },
+      {
+        "rule_set": "geosite-google",
+        "outbound": "🍀 Google",
+        "action": "route"
+      },
+      {
+        "rule_set": "geosite-github",
+        "outbound": "👨‍💻 Github",
+        "action": "route"
+      },
+      {
+        "rule_set": "geosite-onedrive",
+        "outbound": "🐬 OneDrive",
+        "action": "route"
+      },
+      {
+        "rule_set": "geosite-microsoft",
+        "outbound": "🪟 Microsoft",
+        "action": "route"
+      },
+      {
+        "rule_set": "geosite-apple",
+        "outbound": "🍏 Apple",
+        "action": "route"
+      },
+      {
+        "rule_set": "geosite-telegram",
+        "outbound": "📲 Telegram",
+        "action": "route"
+      },
+      {
+        "rule_set": "geosite-tiktok",
+        "outbound": "🎵 TikTok",
+        "action": "route"
+      },
+      {
+        "rule_set": "geosite-netflix",
+        "outbound": "🎥 Netflix",
+        "action": "route"
+      },
+      {
+        "rule_set": "geosite-paypal",
+        "outbound": "💶 PayPal",
+        "action": "route"
+      },
+      {
+        "rule_set": "geosite-steamcn",
+        "outbound": "🎯 全球直连",
+        "action": "route"
+      },
+      {
+        "rule_set": "geosite-steam",
+        "outbound": "🎮 Steam",
+        "action": "route"
+      },
+      {
+        "rule_set": "geosite-!cn",
+        "outbound": "🚀 默认代理",
+        "action": "route"
+      },
+      {
+        "rule_set": "geosite-cn",
+        "outbound": "🎯 全球直连",
+        "action": "route"
+      },
+      {
+        "action": "resolve"
+      },
+      {
+        "rule_set": "geoip-google",
+        "outbound": "🍀 Google",
+        "action": "route"
+      },
+      {
+        "rule_set": "geoip-apple",
+        "outbound": "🍏 Apple",
+        "action": "route"
+      },
+      {
+        "rule_set": "geoip-telegram",
+        "outbound": "📲 Telegram",
+        "action": "route"
+      },
+      {
+        "rule_set": "geoip-netflix",
+        "outbound": "🎥 Netflix",
+        "action": "route"
+      },
+      {
+        "rule_set": "geoip-cn",
+        "outbound": "🎯 全球直连",
+        "action": "route"
+      }
+    ],
+    "rule_set": [
+      {
+        "tag": "mymedia-metadata",
+        "type": "remote",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/DaiYCI-12306/rule/refs/heads/main/rules/mymedia-metadata.json",
+        "initial_path": "/etc/momo/rules/mymedia-metadata.json",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "geosite-fakeipfilter",
+        "type": "remote",
+        "format": "source",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/qichiyuhub/rule/refs/heads/main/rules/fakeipfilter.json"
+      },
+      {
+        "tag": "geosite-ai",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-ai-!cn.srs"
+      },
+      {
+        "tag": "geosite-youtube",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/youtube.srs"
+      },
+      {
+        "tag": "geosite-google",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/google.srs"
+      },
+      {
+        "tag": "geosite-github",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/github.srs"
+      },
+      {
+        "tag": "geosite-onedrive",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/onedrive.srs"
+      },
+      {
+        "tag": "geosite-microsoft",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/microsoft.srs"
+      },
+      {
+        "tag": "geosite-apple",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/apple.srs"
+      },
+      {
+        "tag": "geosite-telegram",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/telegram.srs"
+      },
+      {
+        "tag": "geosite-tiktok",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/tiktok.srs"
+      },
+      {
+        "tag": "geosite-netflix",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/netflix.srs"
+      },
+      {
+        "tag": "geosite-paypal",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/paypal.srs"
+      },
+      {
+        "tag": "geosite-steamcn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/steam@cn.srs"
+      },
+      {
+        "tag": "geosite-steam",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/steam.srs"
+      },
+      {
+        "tag": "geosite-!cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/geolocation-!cn.srs"
+      },
+      {
+        "tag": "geosite-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.srs"
+      },
+      {
+        "tag": "geoip-google",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/google.srs"
+      },
+      {
+        "tag": "geoip-apple",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geoip/apple.srs"
+      },
+      {
+        "tag": "geoip-telegram",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/telegram.srs"
+      },
+      {
+        "tag": "geoip-netflix",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/netflix.srs"
+      },
+      {
+        "tag": "geoip-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://github.com/qljsyph/ruleset-icon/raw/refs/heads/main/sing-box/geoip/China-ASN-combined-ip.srs"
+      }
+    ],
+    "final": "🐠 漏网之鱼",
+    "default_domain_resolver": {
+      "server": "local"
+    },
+    "default_http_client": "rule-download-direct"
+  },
+  "inbounds": [
+    {
+      "tag": "dns-in",
+      "type": "direct",
+      "listen": "::",
+      "listen_port": 1053
+    },
+    {
+      "tag": "http-in",
+      "type": "http",
+      "listen": "::",
+      "listen_port": 8080
+    },
+    {
+      "tag": "socks-in",
+      "type": "socks",
+      "listen": "::",
+      "listen_port": 1080
+    },
+    {
+      "tag": "redirect-in",
+      "type": "redirect",
+      "listen": "::",
+      "listen_port": 7890
+    },
+    {
+      "tag": "tproxy-in",
+      "type": "tproxy",
+      "listen": "::",
+      "listen_port": 7891
+    },
+    {
+      "tag": "tun-in",
+      "type": "tun",
+      "interface_name": "momo",
+      "address": [
+        "172.31.0.1/30",
+        "fdfe:dcba:9876::1/126"
+      ],
+      "auto_route": false,
+      "auto_redirect": false
+    }
+  ],
+  "experimental": {
+    "cache_file": {
+      "enabled": true,
+      "path": "/etc/momo/run/cache.db",
+      "store_fakeip": true
+    },
+    "clash_api": {
+      "external_controller": "0.0.0.0:9095",
+      "external_ui": "/etc/momo/run/ui",
+      "external_ui_download_url": "https://gh-proxy.com/https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip",
+      "external_ui_download_detour": "🎯 全球直连",
+      "secret": "",
+      "default_mode": "rule"
+    }
+  },
+  "log": {
+    "disabled": false,
+    "level": "info",
+    "timestamp": true
+  },
+  "http_clients": [
+    {
+      "tag": "rule-download-direct",
+      "detour": "🎯 全球直连"
+    }
+  ]
+}
