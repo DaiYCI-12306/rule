@@ -423,9 +423,9 @@
         "action": "route"
       },
       {
-  "domain_suffix": "steamcontent.com",
-  "outbound": "🎯 全球直连",
-  "action": "route"
+        "domain_suffix": "steamcontent.com",
+        "outbound": "🎯 全球直连",
+        "action": "route"
       },
       {
         "rule_set": "geosite-steam",
