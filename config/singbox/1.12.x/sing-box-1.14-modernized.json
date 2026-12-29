@@ -69,10 +69,15 @@
       }
     ],
     "final": "foreign",
-    "client_subnet": "223.5.5.0/24",
     "strategy": "prefer_ipv4",
-    "independent_cache": true,
-    "reverse_mapping": true
+    "reverse_mapping": true,
+    "disable_cache": false,
+    "disable_expire": false,
+    "cache_capacity": 8192,
+    "optimistic": {
+    "enabled": true,
+    "timeout": "30m"
+    }
   },
   "outbounds": [
     {
