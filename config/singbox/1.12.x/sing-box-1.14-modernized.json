@@ -1,3 +1,4 @@
+
 {
   "dns": {
     "servers": [
@@ -27,30 +28,22 @@
     ],
     "rules": [
       {
-        "domain_suffix": [
-          "m-team.cc"
-        ],
+        "domain_suffix": ["m-team.cc"],
         "action": "route",
         "server": "local"
       },
       {
-        "source_ip_cidr": [
-          "192.168.10.223/32"
-        ],
+        "source_ip_cidr": ["192.168.10.223/32"],
         "action": "route",
         "server": "local"
       },
       {
-        "rule_set": [
-          "geosite-fakeipfilter"
-        ],
+        "rule_set": ["geosite-fakeipfilter"],
         "action": "route",
         "server": "local"
       },
       {
-        "query_type": [
-          "HTTPS"
-        ],
+        "query_type": ["HTTPS"],
         "action": "reject"
       },
       {
@@ -64,17 +57,12 @@
         "server": "fakeip"
       },
       {
-        "rule_set": [
-          "geosite-cn"
-        ],
+        "rule_set": ["geosite-cn"],
         "action": "route",
         "server": "local"
       },
       {
-        "query_type": [
-          "A",
-          "AAAA"
-        ],
+        "query_type": ["A", "AAAA"],
         "action": "route",
         "server": "fakeip",
         "rewrite_ttl": 60
@@ -92,9 +80,13 @@
       "type": "selector",
       "outbounds": [
         "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
         "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
         "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
         "🇺🇲 美国手动",
+        "🇺🇲 美国自动",
         "🐸 手动选择",
         "♻️ 自动选择"
       ]
@@ -104,8 +96,11 @@
       "type": "selector",
       "outbounds": [
         "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
         "🇸🇬 狮城手动",
-        "🇺🇲 美国手动"
+        "🇸🇬 狮城自动",
+        "🇺🇲 美国手动",
+        "🇺🇲 美国自动"
       ]
     },
     {
@@ -113,10 +108,15 @@
       "type": "selector",
       "outbounds": [
         "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
         "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
         "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
         "🇺🇲 美国手动",
-        "🐸 手动选择"
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
       ]
     },
     {
@@ -124,10 +124,15 @@
       "type": "selector",
       "outbounds": [
         "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
         "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
         "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
         "🇺🇲 美国手动",
-        "🐸 手动选择"
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
       ]
     },
     {
@@ -135,10 +140,15 @@
       "type": "selector",
       "outbounds": [
         "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
         "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
         "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
         "🇺🇲 美国手动",
-        "🐸 手动选择"
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
       ]
     },
     {
@@ -146,10 +156,15 @@
       "type": "selector",
       "outbounds": [
         "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
         "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
         "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
         "🇺🇲 美国手动",
-        "🐸 手动选择"
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
       ]
     },
     {
@@ -157,9 +172,13 @@
       "type": "selector",
       "outbounds": [
         "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
         "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
         "🇺🇲 美国手动",
-        "🐸 手动选择"
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
       ]
     },
     {
@@ -167,10 +186,15 @@
       "type": "selector",
       "outbounds": [
         "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
         "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
         "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
         "🇺🇲 美国手动",
-        "🐸 手动选择"
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
       ]
     },
     {
@@ -178,10 +202,15 @@
       "type": "selector",
       "outbounds": [
         "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
         "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
         "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
         "🇺🇲 美国手动",
-        "🐸 手动选择"
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
       ]
     },
     {
@@ -189,10 +218,15 @@
       "type": "selector",
       "outbounds": [
         "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
         "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
         "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
         "🇺🇲 美国手动",
-        "🐸 手动选择"
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
       ]
     },
     {
@@ -200,9 +234,13 @@
       "type": "selector",
       "outbounds": [
         "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
         "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
         "🇺🇲 美国手动",
-        "🐸 手动选择"
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
       ]
     },
     {
@@ -210,9 +248,13 @@
       "type": "selector",
       "outbounds": [
         "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
         "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
         "🇺🇲 美国手动",
-        "🐸 手动选择"
+        "🇺🇲 美国自动",
+        "🐸 手动选择",
+        "♻️ 自动选择"
       ]
     },
     {
@@ -221,9 +263,13 @@
       "outbounds": [
         "🎯 全球直连",
         "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
         "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
         "🇸🇬 狮城手动",
-        "🇺🇲 美国手动"
+        "🇸🇬 狮城自动",
+        "🇺🇲 美国手动",
+        "🇺🇲 美国自动"
       ]
     },
     {
@@ -231,38 +277,84 @@
       "type": "selector",
       "outbounds": [
         "🚀 默认代理",
+        "♻️ 自动选择",
         "🎯 全球直连"
       ]
     },
     {
       "tag": "🇭🇰 香港手动",
       "type": "selector",
-      "outbounds": []
+      "outbounds": [
+        "🇭🇰 香港自动"
+      ]
+    },
+    {
+      "tag": "🇭🇰 香港自动",
+      "type": "urltest",
+      "outbounds": [],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
     },
     {
       "tag": "🇯🇵 日本手动",
       "type": "selector",
-      "outbounds": []
+      "outbounds": [
+        "🇯🇵 日本自动"
+      ]
+    },
+    {
+      "tag": "🇯🇵 日本自动",
+      "type": "urltest",
+      "outbounds": [],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
     },
     {
       "tag": "🇸🇬 狮城手动",
       "type": "selector",
-      "outbounds": []
+      "outbounds": [
+        "🇸🇬 狮城自动"
+      ]
+    },
+    {
+      "tag": "🇸🇬 狮城自动",
+      "type": "urltest",
+      "outbounds": [],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
     },
     {
       "tag": "🇺🇲 美国手动",
       "type": "selector",
-      "outbounds": []
+      "outbounds": [
+        "🇺🇲 美国自动"
+      ]
+    },
+    {
+      "tag": "🇺🇲 美国自动",
+      "type": "urltest",
+      "outbounds": [],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
     },
     {
       "tag": "🐸 手动选择",
       "type": "selector",
-      "outbounds": []
+      "outbounds": [
+        "♻️ 自动选择"
+      ]
     },
     {
       "tag": "♻️ 自动选择",
       "type": "urltest",
-      "outbounds": []
+      "outbounds": [],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
     },
     {
       "tag": "🍃 延迟辅助",
@@ -291,9 +383,13 @@
         "🍏 Apple",
         "🐠 漏网之鱼",
         "🇭🇰 香港手动",
+        "🇭🇰 香港自动",
         "🇯🇵 日本手动",
+        "🇯🇵 日本自动",
         "🇸🇬 狮城手动",
+        "🇸🇬 狮城自动",
         "🇺🇲 美国手动",
+        "🇺🇲 美国自动",
         "🐸 手动选择",
         "♻️ 自动选择",
         "🍃 延迟辅助",
@@ -309,12 +405,7 @@
     "rules": [
       {
         "action": "sniff",
-        "sniffer": [
-          "http",
-          "tls",
-          "quic",
-          "dns"
-        ]
+        "sniffer": ["http", "tls", "quic", "dns"]
       },
       {
         "inbound": "dns-in",
@@ -326,9 +417,7 @@
         "action": "route"
       },
       {
-        "domain_suffix": [
-          "m-team.cc"
-        ],
+        "domain_suffix": ["m-team.cc"],
         "action": "route",
         "outbound": "🎯 全球直连"
       },
